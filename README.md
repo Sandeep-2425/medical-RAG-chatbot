@@ -28,7 +28,6 @@ Instead of relying entirely on the LLM's internal knowledge, the chatbot:
 
 ## 🔄 RAG Architecture
 
-```text
                  Medical Reference
                         │
                         ▼
@@ -61,14 +60,14 @@ User Question ──────────┤
 
 ## ✨ Key Features
 
-.🤖 AI-powered medical question answering
-.📚 Retrieval-Augmented Generation (RAG)
-.🔎 Semantic similarity search
-.🧠 FAISS-based vector retrieval
-.📄 PDF-based knowledge source
-.💬 Context-aware response generation
-.🔐 Environment-variable based API configuration
-.🧩 Modular RAG pipeline
+-🤖 AI-powered medical question answering
+-📚 Retrieval-Augmented Generation (RAG)
+-🔎 Semantic similarity search
+-🧠 FAISS-based vector retrieval
+-📄 PDF-based knowledge source
+-💬 Context-aware response generation
+-🔐 Environment-variable based API configuration
+-🧩 Modular RAG pipeline
 
 ---
 
@@ -128,41 +127,41 @@ Medical-RAG-Chatbot/
 
 ## ⚙️ How It Works
 
-1. 📄 Knowledge Source
+### 1. 📄 Knowledge Source
 
 A medical reference document is used as the primary knowledge source.
 
-The original reference document is not included in this repository because of copyright/licensing considerations.
+The original reference document is **not included in this repository** because of copyright/licensing considerations.
 
 See data/README.md for more information.
 
-2. ✂️ Document Processing
+### 2. ✂️ Document Processing
 
 The source document is loaded and divided into smaller text chunks.
 
 Chunking allows the retrieval system to work with focused pieces of information rather than searching through the entire document at once.
 
-3. 🧠 Embedding Generation
+### 3. 🧠 Embedding Generation
 
 Each text chunk is converted into a numerical vector representation using an embedding model.
 
 These vectors capture the semantic meaning of the corresponding text.
 
-4. 🔎 Vector Storage
+### 4. 🔎 Vector Storage
 
-The generated embeddings are stored in a FAISS vector index.
+The generated embeddings are stored in a **FAISS vector index**.
 
 FAISS allows the system to efficiently search for vectors that are most similar to a user's question.
 
-5. 💬 User Query
+###  5. 💬 User Query
 
 When a user submits a medical question, the question is converted into an embedding using the same embedding approach.
 
-6. 📚 Context Retrieval
+### 6. 📚 Context Retrieval
 
 The vector store performs a similarity search and retrieves the most relevant chunks from the medical knowledge source.
 
-7. 🤖 Response Generation
+### 7. 🤖 Response Generation
 
 The retrieved context is supplied to the LLM along with the user's question.
 
@@ -172,66 +171,83 @@ The LLM then generates a response using the retrieved information as supporting 
 
 ## 🚀 Getting Started
 
-Prerequisites
+### Prerequisites
 
 Make sure you have:
 
-Python 3.x installed
-Git installed
-Required API access/credentials for the configured LLM or embedding service
+-Python 3.x installed
+-Git installed
+-Required API access/credentials for the configured LLM or embedding service
 
-1. Clone the Repository
+### 1. Clone the Repository
+```bash
 git clone https://github.com/YOUR-USERNAME/Medical-RAG-Chatbot.git
 cd Medical-RAG-Chatbot
+```
 
-2. Create a Virtual Environment
+### 2. Create a Virtual Environment
 Windows
+```bash
 python -m venv venv
-
+```
 Activate it:
-
+```bash
 venv\Scripts\activate
+```
 macOS / Linux
+```bash
 python3 -m venv venv
 source venv/bin/activate
+```
 
-3. Install Dependencies
+### 3. Install Dependencies
+```bash
 pip install -r requirements.txt
+```
 
-4. Configure Environment Variables
+### 4. Configure Environment Variables
 Create a .env file in the project root.
 Use .env.example as a template:
+```bash
 copy .env.example .env
+```
 Then open .env and add your actual API credentials.
 
 Example:
-
+```env
 API_KEY=your_api_key_here
-🔐 Never commit .env or expose API keys publicly.
+```
+ #### 🔐 Never commit .env or expose API keys publicly.
 
-5. Prepare the Knowledge Source
+### 5. Prepare the Knowledge Source
 Obtain the required medical reference material through a legitimate source and place it inside:
+```text
 data/
+```
 The original reference document is not redistributed through this repository.
 
-6. Run the Chatbot
+### 6. Run the Chatbot
 From the project root:
+```bash
 python src/medibot.py
+```
 If the vector store needs to be generated again, run:
+```bash
 python src/create_memory_for_llm.py
+```
 
 ---
 
 ## 💡 Example Questions
 
 You can test the chatbot with questions such as:
-
- What are the common symptoms of diabetes?
- What causes high blood pressure?
- What are the symptoms of anemia?
- What are common causes of headaches?
- What are the risk factors for heart disease?
-
+```text
+What are the common symptoms of diabetes?
+What causes high blood pressure?
+What are the symptoms of anemia?
+What are common causes of headaches?
+What are the risk factors for heart disease?
+```
 The chatbot retrieves relevant information from its configured medical knowledge source before generating the response.
 
 ---
@@ -240,16 +256,16 @@ The chatbot retrieves relevant information from its configured medical knowledge
 
 This project demonstrates the practical implementation of:
 
-Large Language Models
-Natural Language Processing
-Retrieval-Augmented Generation
-Semantic Search
-Vector Embeddings
-Vector Databases
-AI-powered Question Answering
-Knowledge-grounded response generation
+-Large Language Models
+-Natural Language Processing
+-Retrieval-Augmented Generation
+-Semantic Search
+-Vector Embeddings
+-Vector Databases
+-AI-powered Question Answering
+-Knowledge-grounded response generation
 
-The primary objective is to demonstrate how external domain-specific knowledge can be combined with an LLM to build a more context-aware question-answering system.
+The primary objective is to demonstrate how **external domain-specific knowledge can be combined with an LLM** to build a more context-aware question-answering system.
 
 ---
 
@@ -258,11 +274,13 @@ The primary objective is to demonstrate how external domain-specific knowledge c
 Sensitive information should never be committed to the repository.
 
 The project uses .gitignore to exclude:
+```text
 .env
 venv/
 .venv/
 __pycache__/
 *.pyc
+```
 
 Use .env.example to document required environment variables without exposing their actual values.
 
@@ -270,43 +288,43 @@ Use .env.example to document required environment variables without exposing the
 
 ## ⚠️ Limitations
 
-.The chatbot's responses depend on the quality and coverage of the underlying medical knowledge source.
-.LLM-generated responses can still contain errors or hallucinations.
-.The system should not be used for medical diagnosis or treatment decisions.
-.Retrieval quality depends on the embedding model, chunking strategy, and search configuration.
-.The current implementation is primarily designed as an academic/portfolio project.
+-The chatbot's responses depend on the quality and coverage of the underlying medical knowledge source.
+-LLM-generated responses can still contain errors or hallucinations.
+-The system should not be used for medical diagnosis or treatment decisions.
+-Retrieval quality depends on the embedding model, chunking strategy, and search configuration.
+-The current implementation is primarily designed as an academic/portfolio project.
 
 ---
 
 ## 🔮 Future Improvements
 
-.🌐 Build a web-based interface
-.🧠 Improve conversational memory
-.📑 Display retrieved sources/cit.ations with responses
-.🛡️ Add stronger medical safety gu.ardrails
-.🔎 Implement hybrid search
-.📊 Add retrieval and answer-quality evaluation metrics
-.📚 Support multiple medical knowledge sources
-.💬 Add persistent conversation history
-.🧪 Add automated tests for the RAG pipeline
-.🚀 Deploy the chatbot as a web application
+-🌐 Build a web-based interface
+-🧠 Improve conversational memory
+-📑 Display retrieved sources/cit.ations with responses
+-🛡️ Add stronger medical safety gu.ardrails
+-🔎 Implement hybrid search
+-📊 Add retrieval and answer-quality evaluation metrics
+-📚 Support multiple medical knowledge sources
+-💬 Add persistent conversation history
+-🧪 Add automated tests for the RAG pipeline
+-🚀 Deploy the chatbot as a web application
 
 ---
 
 ## 👨‍💻 Author
 
-Sandeep Bisht
+**Sandeep Bisht**
 
 MCA | Artificial Intelligence & Machine Learning
 
-📧 Email: ssandeepbisht@gmail.com
+📧 **Email:** [ssandeepbisht2402@gmail.com](mailto:ssandeepbisht2402@gmail.com)
 
 ---
 
 ## 📜 Disclaimer
 
-This project is intended solely for educational and informational purposes.
+This project is intended **solely for educational and informational purposes**.
 
-The chatbot is not a medical professional and must not be relied upon for diagnosis, treatment, emergency decisions, or other clinical decisions.
+The chatbot is **not a medical professional** and must not be relied upon for diagnosis, treatment, emergency decisions, or other clinical decisions.
 
 For medical concerns, always consult a qualified healthcare professional.
