@@ -1,5 +1,5 @@
 import os
-
+from pathlib import Path
 from langchain_groq import ChatGroq
 from langchain_community.vectorstores import FAISS
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -18,16 +18,19 @@ Groq_api_key = os.environ.get("GROQ_API_KEY")
 
 
 llm=ChatGroq(
-    model="meta-llama/llama-4-scout-17b-16e-instruct",
+    model="openai/gpt-oss-120b",
     temperature=0.5,
     max_tokens=512,
     api_key=Groq_api_key
 )
 
-# Step 2: Connect LLM with FAISS and Create chain
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DB_FAISS_PATH = str(PROJECT_ROOT / "vectorstore" / "db_faiss")
 
-# Load Database
-DB_FAISS_PATH="vectorstore/db_faiss"
+print("FAISS Database Path:", DB_FAISS_PATH)
+print("Database Exists:", Path(DB_FAISS_PATH).exists())
+
+
 embedding_model=HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 db=FAISS.load_local(DB_FAISS_PATH, embedding_model, allow_dangerous_deserialization=True)
 
